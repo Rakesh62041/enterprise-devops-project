@@ -16,13 +16,28 @@ pipeline {
 
         stage('Filesystem Security Scan') {
             steps {
-                sh 'trivy fs --scanners vuln,misconfig,secret --severity HIGH,CRITICAL --exit-code 0 .'
+                sh '''
+                    trivy fs \
+                      --scanners vuln,misconfig,secret \
+                      --severity HIGH,CRITICAL \
+                      --exit-code 0 .
+                '''
             }
         }
 
         stage('Dockerfile Security Scan') {
             steps {
-                sh '/opt/checkov-venv/bin/checkov -f phase-02-docker/Dockerfile --framework dockerfile'
+                sh '''
+                    echo "Scanning standard Dockerfile..."
+                    /opt/checkov-venv/bin/checkov \
+                      -f phase-02-docker/Dockerfile \
+                      --framework dockerfile
+
+                    echo "Scanning multistage Dockerfile..."
+                    /opt/checkov-venv/bin/checkov \
+                      -f phase-02-docker/Dockerfile.multistage \
+                      --framework dockerfile
+                '''
             }
         }
 
@@ -48,18 +63,23 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 sh '''
-                docker build \
-                  -t $IMAGE_NAME:$BUILD_NUMBER \
-                  -t $IMAGE_NAME:latest \
-                  -f phase-02-docker/Dockerfile \
-                  phase-02-docker
+                    docker build \
+                      -t $IMAGE_NAME:$BUILD_NUMBER \
+                      -t $IMAGE_NAME:latest \
+                      -f phase-02-docker/Dockerfile.multistage \
+                      phase-02-docker
                 '''
             }
         }
 
         stage('Container Image Security Scan') {
             steps {
-                sh 'trivy image --severity HIGH,CRITICAL --exit-code 0 $IMAGE_NAME:$BUILD_NUMBER'
+                sh '''
+                    trivy image \
+                      --severity HIGH,CRITICAL \
+                      --exit-code 0 \
+                      $IMAGE_NAME:$BUILD_NUMBER
+                '''
             }
         }
 
@@ -71,11 +91,14 @@ pipeline {
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
                     sh '''
-                    echo "$DOCKER_PASS" | docker login \
-                      -u "$DOCKER_USER" --password-stdin
-                    docker push $IMAGE_NAME:$BUILD_NUMBER
-                    docker push $IMAGE_NAME:latest
-                    docker logout
+                        set +x
+                        echo "$DOCKER_PASS" | docker login \
+                          -u "$DOCKER_USER" --password-stdin
+
+                        docker push $IMAGE_NAME:$BUILD_NUMBER
+                        docker push $IMAGE_NAME:latest
+
+                        docker logout
                     '''
                 }
             }
@@ -84,15 +107,18 @@ pipeline {
         stage('Deploy') {
             steps {
                 sh '''
-                docker rm -f $CONTAINER_NAME || true
-                docker run -d \
-                  --name $CONTAINER_NAME \
-                  --restart unless-stopped \
-                  -p 5002:5000 \
-                  -e APP_ENV=production \
-                  $IMAGE_NAME:$BUILD_NUMBER
-                sleep 5
-                curl -f http://localhost:5002/health
+                    docker rm -f $CONTAINER_NAME || true
+
+                    docker run -d \
+                      --name $CONTAINER_NAME \
+                      --restart unless-stopped \
+                      -p 5002:5000 \
+                      -e APP_ENV=production \
+                      $IMAGE_NAME:$BUILD_NUMBER
+
+                    sleep 5
+
+                    curl -f http://localhost:5002/health
                 '''
             }
         }
@@ -100,10 +126,10 @@ pipeline {
 
     post {
         success {
-            echo 'CI/CD Pipeline Successful!'
+            echo 'CI/CD + DevSecOps Pipeline Successful!'
         }
         failure {
-            echo 'CI/CD Pipeline Failed!'
+            echo 'CI/CD + DevSecOps Pipeline Failed!'
         }
     }
 }
