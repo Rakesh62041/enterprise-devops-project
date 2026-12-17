@@ -14,6 +14,25 @@ pipeline {
             }
         }
 
+        stage('SonarQube Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
+                    withSonarQubeEnv('SonarQube') {
+                        sh "${scannerHome}/bin/sonar-scanner"
+                    }
+                }
+            }
+        }
+
+        stage('Quality Gate') {
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    waitForQualityGate abortPipeline: true
+                }
+            }
+        }
+
         stage('Build Docker Image') {
             steps {
                 sh '''
@@ -54,7 +73,6 @@ pipeline {
                   -p 5002:5000 \
                   -e APP_ENV=production \
                   $IMAGE_NAME:$BUILD_NUMBER
-
                 sleep 5
                 curl -f http://localhost:5002/health
                 '''
