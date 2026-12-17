@@ -1,0 +1,73 @@
+pipeline {
+    agent any
+
+    environment {
+        IMAGE_NAME = "rakeshsharma620/enterprise-devops-app"
+        CONTAINER_NAME = "enterprise-cicd-app"
+    }
+
+    stages {
+        stage('Checkout') {
+            steps {
+                git branch: 'main',
+                    url: 'https://github.com/Rakesh62041/enterprise-devops-project.git'
+            }
+        }
+
+        stage('Build Docker Image') {
+            steps {
+                sh '''
+                docker build \
+                  -t $IMAGE_NAME:$BUILD_NUMBER \
+                  -t $IMAGE_NAME:latest \
+                  -f phase-02-docker/Dockerfile \
+                  phase-02-docker
+                '''
+            }
+        }
+
+        stage('Docker Hub Push') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-creds',
+                    usernameVariable: 'DOCKER_USER',
+                    passwordVariable: 'DOCKER_PASS'
+                )]) {
+                    sh '''
+                    echo "$DOCKER_PASS" | docker login \
+                      -u "$DOCKER_USER" --password-stdin
+                    docker push $IMAGE_NAME:$BUILD_NUMBER
+                    docker push $IMAGE_NAME:latest
+                    docker logout
+                    '''
+                }
+            }
+        }
+
+        stage('Deploy') {
+            steps {
+                sh '''
+                docker rm -f $CONTAINER_NAME || true
+                docker run -d \
+                  --name $CONTAINER_NAME \
+                  --restart unless-stopped \
+                  -p 5002:5000 \
+                  -e APP_ENV=production \
+                  $IMAGE_NAME:$BUILD_NUMBER
+
+                sleep 5
+                curl -f http://localhost:5002/health
+                '''
+            }
+        }
+    }
+
+    post {
+        success {
+            echo 'CI/CD Pipeline Successful!'
+        }
+        failure {
+            echo 'CI/CD Pipeline Failed!'
+        }
+    }
+}
