@@ -14,6 +14,18 @@ pipeline {
             }
         }
 
+        stage('Filesystem Security Scan') {
+            steps {
+                sh 'trivy fs --scanners vuln,misconfig,secret --severity HIGH,CRITICAL --exit-code 0 .'
+            }
+        }
+
+        stage('Dockerfile Security Scan') {
+            steps {
+                sh '/opt/checkov-venv/bin/checkov -f phase-02-docker/Dockerfile --framework dockerfile'
+            }
+        }
+
         stage('SonarQube Analysis') {
             steps {
                 script {
@@ -42,6 +54,12 @@ pipeline {
                   -f phase-02-docker/Dockerfile \
                   phase-02-docker
                 '''
+            }
+        }
+
+        stage('Container Image Security Scan') {
+            steps {
+                sh 'trivy image --severity HIGH,CRITICAL --exit-code 0 $IMAGE_NAME:$BUILD_NUMBER'
             }
         }
 
