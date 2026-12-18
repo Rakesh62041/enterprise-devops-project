@@ -1,0 +1,24 @@
+---
+- name: Pull application Docker image
+  ansible.builtin.command:
+    cmd: docker pull {{ app_image }}
+  register: image_pull
+  changed_when: "'Downloaded newer image' in image_pull.stdout or 'Pull complete' in image_pull.stdout"
+
+- name: Check whether application container exists
+  ansible.builtin.command:
+    cmd: docker container inspect {{ app_container }}
+  register: container_check
+  failed_when: false
+  changed_when: false
+
+- name: Deploy application container
+  ansible.builtin.command:
+    cmd: >-
+      docker run -d
+      --name {{ app_container }}
+      --restart unless-stopped
+      -p {{ app_host_port }}:{{ app_container_port }}
+      --env-file {{ project_directory }}/app.env
+      {{ app_image }}
+  when: container_check.rc != 0

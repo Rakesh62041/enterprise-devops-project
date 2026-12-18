@@ -1,4 +1,14 @@
 ---
+- name: Verify supported operating system
+  ansible.builtin.assert:
+    that:
+      - ansible_os_family == "RedHat"
+    fail_msg: "This playbook supports RedHat-based systems only."
+
+- name: Display server information
+  ansible.builtin.debug:
+    msg: "Configuring {{ ansible_distribution }} {{ ansible_distribution_version }} on {{ ansible_hostname }}"
+
 - name: Install required system packages
   ansible.builtin.dnf:
     name: "{{ required_packages }}"
@@ -6,7 +16,6 @@
 
 - name: Verify curl is available
   ansible.builtin.command: curl --version
-  register: curl_check
   changed_when: false
 
 - name: Ensure Docker service is enabled and running
@@ -36,3 +45,4 @@
     owner: ec2-user
     group: docker
     mode: '0640'
+  notify: Restart Ansible-managed application

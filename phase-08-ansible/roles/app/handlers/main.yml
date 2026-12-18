@@ -1,0 +1,5 @@
+---
+- name: Restart Ansible-managed application
+  ansible.builtin.command:
+    cmd: docker restart {{ app_container }}
+  when: container_check.rc == 0
