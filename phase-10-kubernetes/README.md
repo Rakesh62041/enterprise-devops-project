@@ -115,17 +115,3 @@ NodePort networking, health probes, ConfigMap, Secret, persistent
 storage, CPU-based HPA configuration, rolling updates, and rollback.
 
 Application health endpoint returned HTTP 200.
-
-## Practical Screenshots
-
-### 1. K3s Cluster and Nodes
-![K3s Cluster](screenshots/01-k3s-cluster.png)
-
-### 2. Kubernetes Application Deployment
-![Application Deployment](screenshots/02-kubernetes-deployment.png)
-
-### 3. HPA and Persistent Storage
-![HPA and PVC](screenshots/03-hpa-persistent-storage.png)
-
-### 4. Rolling Update and Rollback
-![Rolling Update and Rollback](screenshots/04-rolling-update-rollback.png)
