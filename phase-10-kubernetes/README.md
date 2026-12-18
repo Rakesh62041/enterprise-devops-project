@@ -115,3 +115,16 @@ NodePort networking, health probes, ConfigMap, Secret, persistent
 storage, CPU-based HPA configuration, rolling updates, and rollback.
 
 Application health endpoint returned HTTP 200.
+
+## Practical Screenshots
+
+### 1. Kubernetes Application Deployment
+Running application pods, deployment replicas, NodePort service and health check.
+
+![Kubernetes Deployment](screenshots/02-kubernetes-deployment.png)
+
+### 2. HPA and Persistent Storage
+CPU utilization, pod resource metrics and Persistent Volume Claim status.
+
+![HPA and Persistent Storage](screenshots/03-hpa-persistent-storage.png)
+
