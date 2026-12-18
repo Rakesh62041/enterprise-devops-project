@@ -4,6 +4,9 @@ pipeline {
     environment {
         IMAGE_NAME = "rakeshsharma620/enterprise-devops-app"
         CONTAINER_NAME = "enterprise-cicd-app"
+        AWS_REGION = "us-east-1"
+        ECR_REGISTRY = "922156665774.dkr.ecr.us-east-1.amazonaws.com"
+        ECR_IMAGE = "922156665774.dkr.ecr.us-east-1.amazonaws.com/enterprise-devops-app"
     }
 
     stages {
@@ -101,6 +104,18 @@ pipeline {
                         docker logout
                     '''
                 }
+            }
+        }
+
+        stage('AWS ECR Push') {
+            steps {
+                sh '''
+                    set -e
+                    aws ecr get-login-password --region "$AWS_REGION" | docker login --username AWS --password-stdin "$ECR_REGISTRY"
+                    docker tag "$IMAGE_NAME:$BUILD_NUMBER" "$ECR_IMAGE:$BUILD_NUMBER"
+                    docker push "$ECR_IMAGE:$BUILD_NUMBER"
+                    docker logout "$ECR_REGISTRY"
+                '''
             }
         }
 
