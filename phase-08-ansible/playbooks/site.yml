@@ -1,0 +1,7 @@
+---
+- name: Configure Enterprise DevOps Server
+  hosts: devops_servers
+  become: true
+
+  roles:
+    - common

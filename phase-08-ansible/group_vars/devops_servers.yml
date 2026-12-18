@@ -1,0 +1,8 @@
+project_name: enterprise-devops
+project_directory: /opt/enterprise-devops
+required_packages:
+  - git
+  - curl
+  - wget
+  - unzip
+  - jq

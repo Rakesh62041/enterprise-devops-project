@@ -1,0 +1,38 @@
+---
+- name: Install required system packages
+  ansible.builtin.dnf:
+    name: "{{ required_packages }}"
+    state: present
+
+- name: Verify curl is available
+  ansible.builtin.command: curl --version
+  register: curl_check
+  changed_when: false
+
+- name: Ensure Docker service is enabled and running
+  ansible.builtin.systemd:
+    name: docker
+    state: started
+    enabled: true
+
+- name: Add ec2-user to Docker group
+  ansible.builtin.user:
+    name: ec2-user
+    groups: docker
+    append: true
+
+- name: Create project configuration directory
+  ansible.builtin.file:
+    path: "{{ project_directory }}"
+    state: directory
+    owner: ec2-user
+    group: docker
+    mode: '0750'
+
+- name: Deploy application environment configuration
+  ansible.builtin.template:
+    src: app.env.j2
+    dest: "{{ project_directory }}/app.env"
+    owner: ec2-user
+    group: docker
+    mode: '0640'
