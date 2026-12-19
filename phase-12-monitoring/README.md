@@ -73,3 +73,52 @@ Monitoring dashboard and alerting evidence should be stored in screenshots/.
 
 ## Outcome
 Prometheus, Grafana, Node Exporter and Kube State Metrics are deployed and operational. Infrastructure and Kubernetes metrics are successfully collected and queryable.
+
+## 10. Project Screenshots and Implementation Evidence
+
+### Screenshot 1: Grafana Monitoring Dashboard
+
+![Grafana Monitoring Dashboard](screenshots/grafana-dashboard.png)
+
+**Explanation:**
+
+This dashboard provides centralized visibility into infrastructure and Kubernetes health.
+
+- **EC2 CPU Usage:** Shows server CPU utilization percentage.
+- **EC2 Memory Usage:** Displays memory consumption.
+- **EC2 Root Disk Usage:** Tracks root filesystem utilization.
+- **Kubernetes Pods by Namespace:** Shows pod distribution across namespaces.
+- **Target Health:** Displays Prometheus scrape target availability.
+
+This dashboard helps administrators identify resource bottlenecks and monitor infrastructure health.
+
+### Screenshot 2: Grafana Alert Rules
+
+![Grafana Alert Rules](screenshots/grafana-alert-rules.png)
+
+**Explanation:**
+
+Grafana alert rules monitor important infrastructure resource thresholds.
+
+- **High CPU Alert:** Triggers when CPU utilization exceeds 80%.
+- **High Memory Alert:** Triggers when memory utilization exceeds 85%.
+- **High Disk Alert:** Triggers when disk utilization exceeds 85%.
+- **Evaluation Interval:** Rules are evaluated every 5 minutes.
+- **Pending Period:** Conditions must remain active for 5 minutes before firing.
+
+These alerts help administrators identify resource exhaustion before it affects application availability.
+
+### Screenshot 3: Prometheus Targets
+
+![Prometheus Targets](screenshots/prometheus-targets.png)
+
+**Explanation:**
+
+Prometheus Targets displays the health of configured metric collection endpoints.
+
+- **Prometheus:** Monitors its own metrics endpoint.
+- **Node Exporter:** Collects EC2 host-level metrics.
+- **Kube State Metrics:** Exposes Kubernetes cluster object metrics.
+
+All three targets were verified in UP state, confirming successful metric collection.
+
