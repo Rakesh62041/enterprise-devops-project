@@ -92,7 +92,7 @@ This verified Git-based deployment updates and rollback.
 ![Argo CD Dashboard](screenshots/02-argocd-dashboard.png)
 
 ### GitOps Deployment Validation
-![GitOps Deployment Validation](screenshots/03-gitops-validation.png)
+![GitOps Deployment Validation](screenshots/03-gitops-deployment.png)
 
 ## Verification Commands
 
