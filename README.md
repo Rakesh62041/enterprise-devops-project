@@ -1,2 +1,525 @@
-# enterprise-devops-project
-End-to-End Production Grade DevOps Engineering Project using AWS, Terraform, Docker, Jenkins, Kubernetes, Ansible, ArgoCD and DevSecOps.
+# 🚀 Enterprise DevOps End-to-End Project
+
+![DevOps](https://img.shields.io/badge/Domain-DevOps-blue)
+![Cloud](https://img.shields.io/badge/Cloud-AWS-orange)
+![Infrastructure](https://img.shields.io/badge/IaC-Terraform-purple)
+![Containers](https://img.shields.io/badge/Containers-Docker-blue)
+![Kubernetes](https://img.shields.io/badge/Orchestration-K3s%20%7C%20Kubernetes-326CE5)
+![GitOps](https://img.shields.io/badge/GitOps-ArgoCD-orange)
+![Monitoring](https://img.shields.io/badge/Monitoring-Prometheus%20%7C%20Grafana-red)
+
+## 📌 Project Overview
+
+This repository demonstrates an end-to-end Enterprise DevOps implementation covering the complete application delivery lifecycle — from Linux server administration and source code management to CI/CD automation, infrastructure provisioning, Kubernetes deployment, GitOps, monitoring, centralized logging, backup, disaster recovery, and production operations.
+
+The project is designed to demonstrate practical DevOps engineering skills through 15 implementation phases using industry-standard tools and technologies.
+
+### 🎯 Project Objectives
+
+- Automate application build and deployment workflows.
+- Implement CI/CD pipelines using Jenkins.
+- Perform code quality analysis and security scanning.
+- Provision AWS infrastructure using Terraform.
+- Automate server configuration using Ansible.
+- Containerize applications using Docker.
+- Deploy and manage applications on Kubernetes (K3s).
+- Implement GitOps using Argo CD.
+- Monitor infrastructure and applications.
+- Centralize application and Kubernetes logs.
+- Implement MySQL backup and S3-based disaster recovery.
+- Practice production troubleshooting, scaling, self-healing, and rollback.
+
+---
+
+# 🏗️ Architecture Diagram
+
+The following diagrams illustrate the overall project architecture and DevOps workflow.
+
+### Architecture Overview
+
+![Enterprise DevOps Architecture](screenshots/enterprise_devops_architecture%20-%20Copy.png)
+
+### Project Architecture
+
+![Project Architecture](screenshots/Project-architecture%20-%20Copy.png)
+
+---
+
+# 🔄 End-to-End DevOps Workflow
+
+```text
+                 DEVELOPER
+                     |
+                     v
+              GITHUB REPOSITORY
+                     |
+                     v
+              JENKINS CI PIPELINE
+                     |
+          +----------+-----------+
+          |          |           |
+          v          v           v
+        MAVEN     SONARQUBE     SECURITY
+        BUILD     ANALYSIS      SCANNING
+                               Trivy
+                               Checkov
+          |          |           |
+          +----------+-----------+
+                     |
+                     v
+              DOCKER IMAGE BUILD
+                     |
+                     v
+             CONTAINER REGISTRY
+              Docker Hub / ECR
+                     |
+                     v
+              K3s / Kubernetes
+                     |
+                     v
+              APPLICATION RUNNING
+                     |
+          +----------+-----------+
+          |          |           |
+          v          v           v
+      PROMETHEUS   GRAFANA       LOKI
+       METRICS    DASHBOARDS     LOGS
+          |          |           |
+          +----------+-----------+
+                     |
+                     v
+              PRODUCTION OPERATIONS
+              Scaling / Rollback
+              Troubleshooting
+                     |
+                     v
+               BACKUP & DR
+                MySQL / S3
+```
+
+---
+
+# 🧰 Technology Stack
+
+| Category | Tools |
+|---|---|
+| Operating System | Linux, Amazon Linux 2023 |
+| Remote Administration | SSH |
+| Version Control | Git, GitHub |
+| Containerization | Docker, Docker Compose |
+| CI/CD | Jenkins |
+| Build Automation | Maven |
+| Code Quality | SonarQube |
+| Security Scanning | Trivy, Checkov |
+| Infrastructure as Code | Terraform |
+| Cloud Platform | AWS |
+| Configuration Management | Ansible |
+| Container Registry | Docker Hub, AWS ECR |
+| Container Orchestration | K3s, Kubernetes |
+| GitOps | Argo CD |
+| Monitoring | Prometheus |
+| Visualization | Grafana |
+| Centralized Logging | Loki, Promtail / Alloy |
+| Database | MySQL |
+| Backup Storage | AWS S3 |
+| Production Operations | Kubernetes troubleshooting, HPA, rollout and rollback |
+
+---
+
+# 📚 Project Implementation – 15 Phases
+
+## Phase 01 – Linux Server Administration
+
+**Tools:** Linux, SSH
+
+Implemented Linux server administration tasks:
+
+- Linux user and group management.
+- File permissions and ACL configuration.
+- SSH-based remote server administration.
+- Cron job scheduling.
+- Automated server monitoring scripts.
+- System service management.
+
+### Implementation Evidence
+
+![Linux Administration](screenshots/phase-01-cron-monitoring-permissions-acl.png%20-%20Copy.png)
+
+---
+
+## Phase 02 – Git Repository Management
+
+**Tools:** Git, GitHub
+
+Implemented source code management:
+
+- Git repository initialization.
+- Git staging and commit operations.
+- Branch and remote repository management.
+- GitHub repository integration.
+- Project version control and documentation.
+
+### Implementation Evidence
+
+Phase 2 screenshot evidence is not yet included in the screenshots directory.
+
+---
+
+## Phase 03 – Application Containerization
+
+**Tools:** Docker, Docker Compose
+
+Implemented application containerization:
+
+- Docker image creation.
+- Docker multi-stage builds.
+- Docker container lifecycle management.
+- Docker networking.
+- Docker Compose application deployment.
+- Application health verification.
+
+### Implementation Evidence
+
+![Docker Implementation](screenshots/phase-03-docker-images-running-containers-health.png%20-%20Copy.png)
+
+---
+
+## Phase 04 – CI Pipeline
+
+**Tool:** Jenkins
+
+Implemented Continuous Integration:
+
+- Jenkins installation and configuration.
+- Jenkins service management.
+- Jenkins pipeline creation.
+- GitHub repository integration.
+- Automated application build.
+- Docker image build through Jenkins.
+- Application deployment through pipeline execution.
+
+### Implementation Evidence
+
+![Jenkins Service](screenshots/phase-04-01-jenkins-service-status.png.png)
+
+![Jenkins Pipeline](screenshots/phase-04-02-jenkins-build-pipeline.png.png)
+
+---
+
+## Phase 05 – Code Quality
+
+**Tools:** SonarQube, Maven
+
+Implemented code quality analysis:
+
+- Maven installation and configuration.
+- Application build using Maven.
+- SonarQube integration.
+- Static code analysis.
+- Code quality dashboard.
+- Quality Gate verification.
+
+### Implementation Evidence
+
+![Maven and SonarQube](screenshots/phase-05-01-maven-version-sonarqube-status.png.png)
+
+![SonarQube Quality](screenshots/phase-05-02-sonarqube-quality.png.png)
+
+---
+
+## Phase 06 – DevSecOps Security
+
+**Tools:** Trivy, SonarQube, Checkov
+
+Implemented security scanning:
+
+- Container image vulnerability scanning using Trivy.
+- Infrastructure as Code security scanning using Checkov.
+- Code quality and security analysis using SonarQube.
+- Identification of security issues.
+- Security validation in the DevOps workflow.
+
+### Implementation Evidence
+
+![DevSecOps Security Scanning](screenshots/phase-06-trivy-image-checkov-scan.png.png)
+
+---
+
+## Phase 07 – Infrastructure Provisioning
+
+**Tools:** Terraform, AWS
+
+Implemented Infrastructure as Code:
+
+- AWS infrastructure provisioning using Terraform.
+- VPC and networking configuration.
+- Infrastructure resource management.
+- Terraform state management.
+- Terraform plan and validation.
+- AWS resource verification.
+
+### Implementation Evidence
+
+![Terraform Infrastructure](screenshots/phase-07-terraform-version-plan-state.png.png)
+
+---
+
+## Phase 08 – Configuration Management
+
+**Tool:** Ansible
+
+Implemented configuration management automation:
+
+- Ansible installation and configuration.
+- Inventory management.
+- Managed host connectivity verification.
+- Ansible playbook creation.
+- Automated configuration execution.
+- Playbook syntax validation.
+
+### Implementation Evidence
+
+![Ansible Configuration Management](screenshots/phase-08-ansible-version-playbook-execution-inventory.png.png)
+
+---
+
+## Phase 09 – Container Registry
+
+**Tools:** Docker Hub, AWS ECR
+
+Implemented container image registry management:
+
+- Docker image tagging.
+- Docker Hub repository management.
+- Image push and pull operations.
+- AWS ECR repository configuration.
+- Container image storage and verification.
+
+### Implementation Evidence
+
+![AWS ECR](screenshots/phase-09-01-aws-ecr-image-repository.png.png)
+
+![Docker Hub](screenshots/phase-09-02-dockerhub-image-repo-tags.png.png)
+
+---
+
+## Phase 10 – Kubernetes Deployment
+
+**Tools:** K3s, Kubernetes
+
+Implemented Kubernetes application deployment:
+
+- K3s cluster setup.
+- Kubernetes Deployment and Service.
+- ConfigMaps and Secrets.
+- Persistent storage configuration.
+- Health probes.
+- Horizontal Pod Autoscaler.
+- Application availability verification.
+
+### Implementation Evidence
+
+![Kubernetes HPA and Storage](screenshots/phase-10-01-hpa-persistent-storage.png.png)
+
+![Kubernetes Deployment](screenshots/phase-10-02-kubernetes-deployment.png%20-%20Copy.png)
+
+---
+
+## Phase 11 – GitOps
+
+**Tool:** Argo CD
+
+Implemented GitOps-based deployment management:
+
+- Argo CD installation.
+- GitHub repository integration.
+- Kubernetes manifest synchronization.
+- Automated synchronization.
+- Self-healing configuration.
+- Application health and sync status verification.
+
+### Implementation Evidence
+
+![Argo CD Infrastructure](screenshots/phase-11-argocdscreenshots01-infrastructure-status.png%20-%20Copy.png)
+
+![Argo CD Dashboard](screenshots/phase-11-argocdscreenshots02-argocd-dashboard.png%20-%20Copy.png)
+
+![Argo CD Application](screenshots/phase-11-argocdscreenshots03.png)
+
+---
+
+## Phase 12 – Monitoring
+
+**Tools:** Prometheus, Grafana
+
+Implemented infrastructure and application monitoring:
+
+- Prometheus installation and configuration.
+- Grafana dashboard setup.
+- Kubernetes metrics monitoring.
+- Node and application metrics.
+- Prometheus query execution.
+- Grafana alert rule configuration.
+
+### Implementation Evidence
+
+![Grafana Dashboard](screenshots/phase-12-01--grafana-dashboard.png.png)
+
+![Grafana Alert Rules](screenshots/phase-12-02-grafana-alert-rules.png.png)
+
+![Prometheus Query](screenshots/phase-12-03-prometheus-query.png.png)
+
+---
+
+## Phase 13 – Centralized Logging
+
+**Tools:** Loki, Promtail / Alloy, Grafana
+
+Implemented centralized logging:
+
+- Loki log aggregation.
+- Kubernetes log collection using Alloy.
+- Grafana Loki integration.
+- Centralized application log visualization.
+- Log querying and troubleshooting.
+- Logging component health verification.
+
+### Implementation Evidence
+
+![Loki Logs](screenshots/phase-13-01-grafana-loki-logs.png.png)
+
+![Loki and Alloy](screenshots/phase-13-02-loki-health-alloy-deployment-log-collection.png.png)
+
+---
+
+## Phase 14 – Backup & Disaster Recovery
+
+**Tools:** MySQL, AWS S3
+
+Implemented database backup and recovery:
+
+- MySQL database deployment.
+- Persistent database storage.
+- Automated database backup script.
+- Cron-based backup scheduling.
+- Compressed SQL backup files.
+- AWS S3 backup storage.
+- Backup integrity verification.
+- Database restore drill.
+
+### Implementation Evidence
+
+![MySQL Backup Automation](screenshots/phase-14-01-mysql-deploy-backup-cron-automation.png.png)
+
+![S3 Backup Upload](screenshots/phase-14-02-s3-backup-upload.png.png)
+
+---
+
+## Phase 15 – Production Operations
+
+**Focus:** Troubleshooting, Scaling, Rollback
+
+Implemented production operations and reliability practices:
+
+- Kubernetes pod health troubleshooting.
+- Pod self-healing verification.
+- Horizontal Pod Autoscaler scaling test.
+- Deployment rollout monitoring.
+- Application health verification.
+- Deployment rollback testing.
+- Recovery and final application validation.
+
+### Implementation Evidence
+
+![Production Scaling and Health](screenshots/phase-15-01-hpa-scaling-final-production-health.png%20-%20Copy.png)
+
+![Pod Self Healing and Rollback](screenshots/phase-15-02-pod-self-healing-deployment-rollback.png%20-%20Copy.png)
+
+---
+
+# ☁️ AWS Infrastructure
+
+AWS is used as the cloud platform for infrastructure provisioning, server hosting, container registry and backup storage.
+
+Key AWS services used in this project:
+
+- Amazon EC2 – DevOps server hosting.
+- Amazon VPC – Network infrastructure.
+- AWS IAM – Identity and access management.
+- Amazon ECR – Container image registry.
+- Amazon S3 – Backup storage.
+- Terraform – Infrastructure provisioning.
+
+---
+
+# 🔐 Security Practices
+
+Security practices implemented throughout the project:
+
+- Linux user and permission management.
+- Git-based source code version control.
+- SonarQube code quality analysis.
+- Trivy container image scanning.
+- Checkov Infrastructure as Code scanning.
+- Kubernetes Secrets.
+- AWS IAM-based access management.
+- Protection of sensitive configuration files.
+- Git ignore rules for environment and backup files.
+
+---
+
+# 📊 Project Highlights
+
+| Area | Implementation |
+|---|---|
+| Project Phases | 15 |
+| Source Control | Git and GitHub |
+| CI Automation | Jenkins |
+| Code Analysis | SonarQube |
+| Security Scanning | Trivy and Checkov |
+| Infrastructure | Terraform and AWS |
+| Configuration | Ansible |
+| Containerization | Docker |
+| Registry | Docker Hub and AWS ECR |
+| Orchestration | K3s / Kubernetes |
+| GitOps | Argo CD |
+| Monitoring | Prometheus and Grafana |
+| Logging | Loki and Alloy |
+| Backup | MySQL and AWS S3 |
+| Operations | Troubleshooting, Scaling and Rollback |
+
+---
+
+# 🎓 Skills Demonstrated
+
+This project demonstrates practical experience in:
+
+- Linux System Administration
+- Git and GitHub
+- Docker and Docker Compose
+- Jenkins CI/CD
+- Maven and SonarQube
+- DevSecOps and Security Scanning
+- Terraform and AWS
+- Ansible Automation
+- Docker Hub and AWS ECR
+- Kubernetes and K3s
+- Argo CD and GitOps
+- Prometheus and Grafana
+- Loki and Centralized Logging
+- MySQL Backup and Disaster Recovery
+- Production Troubleshooting and Rollback
+
+---
+
+# 👨‍💻 Author
+
+**Rakesh Sharma**
+
+GitHub: [Rakesh62041](https://github.com/Rakesh62041)
+
+Project Repository: [Enterprise DevOps Project](https://github.com/Rakesh62041/enterprise-devops-project)
+
+---
+
+⭐ If you find this project useful, feel free to explore the repository and its implementation evidence.
