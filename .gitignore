@@ -4,3 +4,7 @@
 
 # SonarQube
 .scannerwork/
+
+# Phase 14 sensitive backup files
+phase-14-backup-dr/.env
+phase-14-backup-dr/backups/
