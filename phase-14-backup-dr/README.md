@@ -1,123 +1,230 @@
 # Phase 14: Backup & Disaster Recovery
 
 ## Overview
-Implemented MySQL database backup and disaster recovery using Docker,
-mysqldump, AWS S3, gzip compression and Linux Cron.
+
+This phase implements an automated MySQL database backup and disaster recovery solution using Docker, MySQL 8.4, AWS S3, Bash scripting, gzip compression, and Linux Cron.
+
+The objective is to protect database data by creating compressed backups, securely storing them in AWS S3, automating the backup process, and verifying recovery by restoring the backup into a separate database.
 
 ## Architecture
 
-MySQL 8.4
-    |
-    v
-mysqldump
-    |
-    v
-gzip compression (.sql.gz)
-    |
-    v
-AWS S3 Bucket
-    |
-    v
-Download Backup
-    |
-    v
-Restore into Separate MySQL Database
-    |
-    v
-Data Verification
+```text
+          MySQL 8.4 Database
+                  |
+                  v
+             mysqldump
+                  |
+                  v
+          gzip Compression
+               (.sql.gz)
+                  |
+                  v
+             AWS S3 Bucket
+                  |
+                  v
+          Download Backup File
+                  |
+                  v
+        Separate MySQL Database
+          (Restore Testing)
+                  |
+                  v
+           Data Verification
+```
 
-## Technologies
-- Docker
-- MySQL 8.4
-- Docker Persistent Volumes
-- AWS S3
-- AWS IAM Role
-- AWS CLI
-- Bash
-- Cron
+## Technologies Used
 
-## MySQL Deployment
-Container: enterprise-mysql
-Database: enterprise_db
-Persistent Volume: enterprise-mysql-data
+| Technology | Purpose |
+|---|---|
+| Docker | MySQL container deployment |
+| MySQL 8.4 | Relational database |
+| Docker Volume | Persistent database storage |
+| AWS S3 | Secure backup storage |
+| AWS IAM Role | AWS access permissions |
+| AWS CLI | S3 backup upload and download |
+| Bash | Backup automation script |
+| gzip | Backup compression |
+| Cron | Scheduled daily backups |
 
-MySQL is deployed without exposing port 3306 publicly.
+## 1. MySQL Database Deployment
 
-## S3 Configuration
-Bucket:
-enterprise-devops-backups-922156665774-us-east-1
+MySQL 8.4 was deployed inside a dedicated Docker container.
 
-Backup location:
-s3://enterprise-devops-backups-922156665774-us-east-1/mysql/
+**Configuration:**
 
-Server-side encryption: AES256
-Bucket versioning: Enabled
+- Container: `enterprise-mysql`
+- Database: `enterprise_db`
+- Docker Volume: `enterprise-mysql-data`
+- Image: `mysql:8.4`
 
-## Backup Automation
-Script:
-scripts/mysql-backup.sh
+A persistent Docker volume ensures database files remain available even if the container is restarted or recreated.
 
-Backup format:
-mysql-enterprise-db-TIMESTAMP.sql.gz
+MySQL port 3306 is not publicly exposed.
 
-The script:
-1. Creates a MySQL database dump.
-2. Compresses the dump using gzip.
-3. Uploads it to AWS S3.
-4. Verifies the uploaded S3 object.
-5. Removes local backups older than 7 days.
+### Screenshot 1: MySQL Deployment
 
-## Cron Schedule
-Daily at 02:00 UTC (07:30 IST).
+![MySQL Deployment and Backup Automation](./phase-14-01-mysql-deploy-backup-cron-automation.png.png)
 
-## Disaster Recovery Test
-1. Retrieved the latest backup from S3.
-2. Verified gzip archive integrity.
-3. Created a separate database named phase14_restore_test.
-4. Restored the downloaded SQL backup.
-5. Queried the restored table.
+**Explanation:**
 
-Result: SUCCESS
+This screenshot demonstrates the MySQL container deployment and backup environment.
 
-Verified restored record:
+It provides evidence of the running MySQL container and the backup automation configuration used in this project.
+
+## 2. AWS S3 Backup Storage
+
+An S3 bucket was created to store MySQL database backups.
+
+**Bucket Name:**
+
+`enterprise-devops-backups-922156665774-us-east-1`
+
+**Backup Location:**
+
+`s3://enterprise-devops-backups-922156665774-us-east-1/mysql/`
+
+**Security Configuration:**
+
+- Block Public Access enabled.
+- Server-side encryption using AES256.
+- S3 bucket versioning enabled.
+- EC2 IAM Role used for AWS permissions.
+
+The EC2 instance uploads backups directly to S3 using AWS CLI without storing AWS access keys in the project.
+
+### Screenshot 2: AWS S3 Backup Upload
+
+![AWS S3 Backup Upload](./phase-14-02-s3-backup-upload.png.png)
+
+**Explanation:**
+
+This screenshot demonstrates the AWS S3 backup storage configuration and uploaded MySQL backup file.
+
+The compressed `.sql.gz` backup is stored in the S3 bucket, providing remote backup storage outside the EC2 instance.
+
+## 3. Automated MySQL Backup
+
+A Bash script was created:
+
+`phase-14-backup-dr/scripts/mysql-backup.sh`
+
+**Backup workflow:**
+
+1. Executes `mysqldump` against the MySQL database.
+2. Uses `--single-transaction` for a consistent InnoDB backup.
+3. Compresses the SQL dump using gzip.
+4. Uploads the compressed backup to AWS S3.
+5. Verifies the uploaded object using S3 `head-object`.
+6. Removes local backup files older than seven days.
+
+**Backup Filename Format:**
+
+`mysql-enterprise-db-TIMESTAMP.sql.gz`
+
+## 4. Cron-Based Backup Scheduling
+
+Linux Cron was configured to execute the backup script automatically every day.
+
+**Schedule:**
+
+```cron
+0 2 * * * /home/ec2-user/enterprise-devops-project/phase-14-backup-dr/scripts/mysql-backup.sh
+```
+
+Execution time:
+
+- 02:00 UTC
+- 07:30 AM IST
+
+Backup execution logs are written to:
+
+`/home/ec2-user/phase14-backup.log`
+
+## 5. Disaster Recovery and Restore Testing
+
+A disaster recovery test was performed to verify that the uploaded S3 backup could successfully recover database data.
+
+**Recovery procedure:**
+
+1. Retrieved the latest backup from AWS S3.
+2. Downloaded the `.sql.gz` file to the EC2 instance.
+3. Verified backup integrity using `gzip -t`.
+4. Created a separate database named `phase14_restore_test`.
+5. Restored the downloaded SQL backup.
+6. Queried the restored database to verify the recovered records.
+
+**Restored database:**
+
+`phase14_restore_test`
+
+**Verification result:**
+
+The following test record was successfully recovered:
+
+```text
+id: 1
+
+message:
 Phase 14 Backup and Disaster Recovery Test
+```
 
-## Security
-- S3 bucket blocks public access.
-- S3 server-side encryption enabled.
-- EC2 IAM role provides S3 access.
-- MySQL is not publicly exposed.
-- Environment credentials are excluded from Git.
-- Backup dumps are excluded from Git.
+**Disaster Recovery Status: SUCCESS**
 
-## Verification Commands
+## 6. Security Best Practices
 
-Check MySQL:
+- MySQL is not exposed to the public internet.
+- Database storage uses a persistent Docker volume.
+- S3 public access is blocked.
+- S3 server-side encryption is enabled.
+- AWS permissions are managed through an EC2 IAM Role.
+- MySQL credentials are stored in a protected `.env` file.
+- `.env` and database backup files are excluded from Git.
+- Backup uploads are verified after completion.
+
+## 7. Verification Commands
+
+**Check MySQL container:**
+
+```bash
 docker ps --filter name=enterprise-mysql
+```
 
-Check S3:
+**Check Docker volume:**
+
+```bash
+docker volume inspect enterprise-mysql-data
+```
+
+**Check S3 backups:**
+
+```bash
 aws s3 ls s3://enterprise-devops-backups-922156665774-us-east-1/mysql/
+```
 
-Check Cron:
+**Check Cron schedule:**
+
+```bash
 crontab -l
+```
 
-Check backup script:
-bash -n scripts/mysql-backup.sh
+**Validate backup script:**
 
-## Screenshots
+```bash
+bash -n phase-14-backup-dr/scripts/mysql-backup.sh
+```
 
-### 1. MySQL Deployment
-![MySQL Deployment](screenshots/01-mysql-deployment.png)
+## 8. Project Result
 
-### 2. S3 Backup Upload
-![S3 Backup Upload](screenshots/02-s3-backup-upload.png)
+Phase 14 successfully demonstrates an end-to-end MySQL backup and disaster recovery workflow.
 
-### 3. Automated Cron Backup
-![Cron Automation](screenshots/03-cron-automation.png)
+The implementation includes:
 
-### 4. Disaster Recovery Restore
-![Restore Verification](screenshots/04-disaster-recovery-restore.png)
+- Docker-based MySQL deployment.
+- Persistent database storage.
+- Automated compressed database backups.
+- Secure AWS S3 backup storage.
+- Daily Cron scheduling.
+- Backup download and integrity verification.
+- Successful database restoration and data recovery.
 
-## Result
-Phase 14 successfully demonstrates automated MySQL backups,
-AWS S3 storage and database disaster recovery through a tested restore.
+**Final Result: Backup and Disaster Recovery Successfully Implemented and Tested.**
