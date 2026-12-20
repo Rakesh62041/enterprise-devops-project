@@ -1,0 +1,34 @@
+PHASE 15 - PRODUCTION OPERATIONS
+Sun Dec 20 11:34:11 UTC 2026
+===== NODES =====
+NAME                           STATUS   ROLES           AGE   VERSION
+ip-172-31-21-41.ec2.internal   Ready    control-plane   41h   v1.37.4+k3s1
+===== DEPLOYMENT =====
+NAME                             READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS       IMAGES                                     SELECTOR
+deployment.apps/enterprise-app   2/2     2            2           41h   enterprise-app   rakeshsharma620/enterprise-devops-app:10   app=enterprise-app
+
+NAME                                  READY   STATUS    RESTARTS   AGE     IP           NODE                           NOMINATED NODE   READINESS GATES
+pod/enterprise-app-865d64489b-9llk6   1/1     Running   0          3m29s   10.42.0.40   ip-172-31-21-41.ec2.internal   <none>           <none>
+pod/enterprise-app-865d64489b-rcmp9   1/1     Running   0          3m18s   10.42.0.41   ip-172-31-21-41.ec2.internal   <none>           <none>
+===== HPA =====
+NAME                 REFERENCE                   TARGETS       MINPODS   MAXPODS   REPLICAS   AGE
+enterprise-app-hpa   Deployment/enterprise-app   cpu: 1%/50%   2         3         2          41h
+===== SERVICE =====
+NAME                             TYPE       CLUSTER-IP     EXTERNAL-IP   PORT(S)          AGE
+service/enterprise-app-service   NodePort   10.43.34.190   <none>        5000:30080/TCP   41h
+
+NAME                               ENDPOINTS                         AGE
+endpoints/enterprise-app-service   10.42.0.40:5000,10.42.0.41:5000   41h
+===== HEALTH =====
+{"status":"healthy"}
+
+===== ROLLOUT HISTORY =====
+deployment.apps/enterprise-app 
+REVISION  CHANGE-CAUSE
+1         <none>
+5         <none>
+6         <none>
+
+===== ARGO CD =====
+NAME                    SYNC STATUS   HEALTH STATUS
+enterprise-gitops-app   Synced        Healthy

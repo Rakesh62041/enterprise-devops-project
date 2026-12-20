@@ -1,0 +1,9 @@
+Rollback from revision 4 to revision 3:
+kubectl rollout undo deployment/enterprise-app -n enterprise-devops --to-revision=3
+
+Original revision restored:
+kubectl rollout undo deployment/enterprise-app -n enterprise-devops --to-revision=4
+
+deployment "enterprise-app" successfully rolled out
+NAME             READY   UP-TO-DATE   AVAILABLE   AGE
+enterprise-app   2/2     2            2           41h
