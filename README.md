@@ -37,11 +37,11 @@ The following diagrams show the overall lab architecture. The implementation is 
 
 ### Architecture Overview
 
-![Enterprise DevOps Architecture](screenshots/enterprise_devops_architecture%20-%20Copy.png)
+![Enterprise DevOps Architecture](screenshots/enterprise_devops_architecture.png)
 
 ### Project Architecture
 
-![Project Architecture](screenshots/Project-architecture%20-%20Copy.png)
+![Project Architecture](screenshots/Project-architecture.png)
 
 ---
 
