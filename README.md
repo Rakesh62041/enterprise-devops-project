@@ -31,21 +31,21 @@ The project demonstrates practical DevOps engineering skills through 15 implemen
 
 ---
 
-# 🏗️ Architecture Diagram
+# **🏗️ Architecture Diagram**
 
 The following diagrams show the overall lab architecture. The implementation is built in phases; not every component is connected to one single automated deployment pipeline.
 
 ### Architecture Overview
 
-<p align="center"><img src="https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/enterprise_devops_architecture.png" alt="Enterprise DevOps Architecture" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/enterprise_devops_architecture.png" alt="Enterprise DevOps Architecture" width="100%"></p>
 
 ### Project Architecture
 
-<p align="center"><img src="https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/Project-architecture.png" alt="Project Architecture" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/Project-architecture.png" alt="Project Architecture" width="100%"></p>
 
 ---
 
-# 🔄 Actual Implementation Workflow
+# **🔄 Actual Implementation Workflow**
 
 The implementation has separate delivery tracks. Jenkins deploys to the EC2 Docker host; Kubernetes manifests are managed separately, and Argo CD manages a dedicated GitOps demo application.
 
@@ -92,56 +92,23 @@ flowchart TB
   DB["MySQL backup"] --> S3["AWS S3"]
 ```
 
-**Scope clarification**
-- Jenkins deploys the Flask container to the EC2 Docker host (port 5002), not to the Phase 10 K3s Deployment.
-- The enterprise-app workload in namespace enterprise-devops is applied and managed separately using Kubernetes manifests and kubectl.
-- Argo CD manages the gitops-demo namespace only; it does not manage enterprise-app.
-- MySQL-to-S3 backup is a separate disaster-recovery workflow.
+### Implementation Scope and Deployment Boundaries
 
-----------+-----------+
-          |          |           |
-          v          v           v
-        PYTHON    SONARQUBE     SECURITY
-        TESTS       ANALYSIS      SCANNING
-      pip/pytest                  Trivy
-                                  Checkov
-          |          |           |
-          +----------+-----------+
-                     |
-                     v
-              DOCKER IMAGE BUILD
-                     |
-                     v
-             CONTAINER REGISTRY
-              Docker Hub / ECR
-                     |
-                     v
-              K3s / Kubernetes
-                     |
-                     v
-              APPLICATION RUNNING
-                     |
-          +----------+-----------+
-          |          |           |
-          v          v           v
-      PROMETHEUS   GRAFANA       LOKI
-       METRICS    DASHBOARDS     LOGS
-          |          |           |
-          +----------+-----------+
-                     |
-                     v
-              PRODUCTION OPERATIONS
-              Scaling / Rollback
-              Troubleshooting
-                     |
-                     v
-               BACKUP & DR
-                MySQL / S3
-```
+This repository is a collection of connected DevOps learning phases, not one single end-to-end release pipeline. The components below are intentionally operated as separate tracks:
+
+| Track | Source / Trigger | What it does | What it does not do |
+|---|---|---|---|
+| **Jenkins CI/CD → EC2 Docker host** | GitHub push triggers the Jenkins job | Runs the Flask/Python pipeline checks, builds the Docker image, publishes the image to the configured registry, and runs the container on the EC2 Docker host at port **5002**. | It does **not** deploy the Phase 10 Kubernetes workload. |
+| **K3s application deployment** | Kubernetes YAML manifests in `phase-10-kubernetes`, applied with `kubectl` | Deploys and operates `enterprise-app` in the `enterprise-devops` namespace, including Service, storage, probes and HPA. | This workload is not automatically released by the Jenkins job described above. |
+| **Argo CD GitOps demo** | Argo CD watches `phase-11-argocd/manifests` on the GitHub main branch | Synchronizes the dedicated demo application in the `gitops-demo` namespace and demonstrates automated sync/self-healing. | Argo CD does **not** manage the `enterprise-app` workload in `enterprise-devops`. |
+| **Observability** | Kubernetes workloads and cluster components | Prometheus collects metrics; Grafana displays dashboards; Grafana Alloy collects logs and sends them to Loki. | Monitoring and logging are observability layers, not deployment triggers. |
+| **Backup and recovery** | Scheduled backup script / manual restore drill | Backs up the MySQL database and stores backup artifacts in Amazon S3; restore was tested separately. | This is independent of the Jenkins and Argo CD deployment tracks. |
+
+**Important:** The architecture diagram represents the overall lab and its relationships. It should not be interpreted as a claim that Jenkins, K3s and Argo CD form one unified automated deployment chain.
 
 ---
 
-# 🧰 Technology Stack
+# **🧰 Technology Stack**
 
 | Category | Tools |
 |---|---|
@@ -168,9 +135,9 @@ flowchart TB
 
 ---
 
-# 📚 Project Implementation – 15 Phases
+# **📚 Project Implementation – 15 Phases**
 
-## Phase 01 – Linux Server Administration
+## **Phase 01 – Linux Server Administration**
 
 **Tools:** Linux, SSH
 
@@ -185,11 +152,11 @@ Implemented Linux server administration tasks:
 
 ### Implementation Evidence
 
-![Linux Administration](screenshots/phase-01-cron-monitoring-permissions-acl.png)
+![Linux Administration](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-01-cron-monitoring-permissions-acl.png)
 
 ---
 
-## Phase 02 – Git Repository Management
+## **Phase 02 – Git Repository Management**
 
 **Tools:** Git, GitHub
 
@@ -203,11 +170,13 @@ Implemented source code management:
 
 ### Implementation Evidence
 
-Git history can be reviewed with git log --oneline --graph --decorate -15. GitHub commit history: https://github.com/Rakesh62041/enterprise-devops-project/commits/main/. A terminal screenshot is still to be captured; no synthetic screenshot is claimed.
+**Git history evidence:** The uploaded terminal screenshot shows the repository commit graph. It can be reproduced with `git log --oneline --graph --decorate -15`. The full commit history is available in the [GitHub commit history](https://github.com/Rakesh62041/enterprise-devops-project/commits/main/).
+
+![Git commit history](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-02-git-history.png.png)
 
 ---
 
-## Phase 03 – Application Containerization
+## **Phase 03 – Application Containerization**
 
 **Tools:** Docker, Docker Compose
 
@@ -222,11 +191,11 @@ Implemented application containerization:
 
 ### Implementation Evidence
 
-![Docker Implementation](screenshots/phase-03-docker-images-running-containers-health.png)
+![Docker Implementation](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-03-docker-images-running-containers-health.png)
 
 ---
 
-## Phase 04 – CI Pipeline
+## **Phase 04 – CI Pipeline**
 
 **Tool:** Jenkins
 
@@ -244,13 +213,13 @@ Implemented Continuous Integration:
 
 ### Implementation Evidence
 
-![Jenkins Service](screenshots/phase-04-01-jenkins-service-status.png)
+![Jenkins Service](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-04-01-jenkins-service-status.png)
 
-![Jenkins Pipeline](screenshots/phase-04-02-jenkins-build-pipeline.png)
+![Jenkins Pipeline](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-04-02-jenkins-build-pipeline.png)
 
 ---
 
-## Phase 05 – Code Quality
+## **Phase 05 – Code Quality**
 
 **Tools:** SonarQube, SonarScanner, Python, pip, pytest
 
@@ -265,13 +234,13 @@ Implemented code quality analysis:
 
 ### Implementation Evidence
 
-![Maven and SonarQube](screenshots/phase-05-01-maven-version-sonarqube-status.png)
+![Maven and SonarQube](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-05-01-maven-version-sonarqube-status.png)
 
-![SonarQube Quality](screenshots/phase-05-02-sonarqube-quality.png)
+![SonarQube Quality](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-05-02-sonarqube-quality.png)
 
 ---
 
-## Phase 06 – DevSecOps Security
+## **Phase 06 – DevSecOps Security**
 
 **Tools:** Trivy, SonarQube, Checkov
 
@@ -285,11 +254,11 @@ Implemented security scanning:
 
 ### Implementation Evidence
 
-![DevSecOps Security Scanning](screenshots/phase-06-trivy-image-checkov-scan.png)
+![DevSecOps Security Scanning](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-06-trivy-image-checkov-scan.png)
 
 ---
 
-## Phase 07 – Infrastructure Provisioning
+## **Phase 07 – Infrastructure Provisioning**
 
 **State note:** Phase 07 currently uses local Terraform state. No S3 backend or use_lockfile = true configuration is present.
 
@@ -306,11 +275,11 @@ Implemented Infrastructure as Code:
 
 ### Implementation Evidence
 
-![Terraform Infrastructure](screenshots/phase-07-terraform-version-plan-state.png)
+![Terraform Infrastructure](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-07-terraform-version-plan-state.png)
 
 ---
 
-## Phase 08 – Configuration Management
+## **Phase 08 – Configuration Management**
 
 **Tool:** Ansible
 
@@ -325,11 +294,11 @@ Implemented configuration management automation:
 
 ### Implementation Evidence
 
-![Ansible Configuration Management](screenshots/phase-08-ansible-version-playbook-execution-inventory.png)
+![Ansible Configuration Management](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-08-ansible-version-playbook-execution-inventory.png)
 
 ---
 
-## Phase 09 – Container Registry
+## **Phase 09 – Container Registry**
 
 **Tools:** Docker Hub, AWS ECR
 
@@ -343,13 +312,13 @@ Implemented container image registry management:
 
 ### Implementation Evidence
 
-![AWS ECR](screenshots/phase-09-01-aws-ecr-image-repository.png)
+![AWS ECR](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-09-01-aws-ecr-image-repository.png)
 
-![Docker Hub](screenshots/phase-09-02-dockerhub-image-repo-tags.png)
+![Docker Hub](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-09-02-dockerhub-image-repo-tags.png)
 
 ---
 
-## Phase 10 – Kubernetes Deployment
+## **Phase 10 – Kubernetes Deployment**
 
 **Tools:** K3s, Kubernetes
 
@@ -365,13 +334,13 @@ Implemented Kubernetes application deployment:
 
 ### Implementation Evidence
 
-![Kubernetes HPA and Storage](screenshots/phase-10-01-hpa-persistent-storage.png)
+![Kubernetes HPA and Storage](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-10-01-hpa-persistent-storage.png)
 
-![Kubernetes Deployment](screenshots/phase-10-02-kubernetes-deployment.png)
+![Kubernetes Deployment](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-10-02-kubernetes-deployment.png)
 
 ---
 
-## Phase 11 – GitOps
+## **Phase 11 – GitOps**
 
 **Tool:** Argo CD
 
@@ -388,15 +357,15 @@ Implemented GitOps-based deployment management:
 
 ### Implementation Evidence
 
-![Argo CD Infrastructure](screenshots/phase-11-01-argocd-infrastructure-status.png)
+![Argo CD Infrastructure](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-11-01-argocd-infrastructure-status.png)
 
-![Argo CD Dashboard](screenshots/phase-11-02-argocd-dashboard.png)
+![Argo CD Dashboard](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-11-02-argocd-dashboard.png)
 
-![Argo CD Application](screenshots/phase-11-03-argocd-gitops-deployment.png)
+![Argo CD Application](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-11-03-argocd-gitops-deployment.png)
 
 ---
 
-## Phase 12 – Monitoring
+## **Phase 12 – Monitoring**
 
 **Tools:** Prometheus, Grafana
 
@@ -411,15 +380,15 @@ Implemented infrastructure and application monitoring:
 
 ### Implementation Evidence
 
-![Grafana Dashboard](screenshots/phase-12-01-grafana-dashboard.png)
+![Grafana Dashboard](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-12-01-grafana-dashboard.png)
 
-![Grafana Alert Rules](screenshots/phase-12-02-grafana-alert-rules.png)
+![Grafana Alert Rules](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-12-02-grafana-alert-rules.png)
 
-![Prometheus Query](screenshots/phase-12-03-prometheus-query.png)
+![Prometheus Query](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-12-03-prometheus-query.png)
 
 ---
 
-## Phase 13 – Centralized Logging
+## **Phase 13 – Centralized Logging**
 
 **Collector note:** Grafana Alloy is used; Promtail is not part of this implementation.
 
@@ -436,13 +405,13 @@ Implemented centralized logging:
 
 ### Implementation Evidence
 
-![Loki Logs](screenshots/phase-13-01-grafana-loki-logs.png)
+![Loki Logs](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-13-01-grafana-loki-logs.png)
 
-![Loki and Alloy](screenshots/phase-13-02-loki-health-alloy-deployment.png)
+![Loki and Alloy](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-13-02-loki-health-alloy-deployment.png)
 
 ---
 
-## Phase 14 – Backup & Disaster Recovery
+## **Phase 14 – Backup & Disaster Recovery**
 
 **Tools:** MySQL, AWS S3
 
@@ -459,13 +428,13 @@ Implemented database backup and recovery:
 
 ### Implementation Evidence
 
-![MySQL Backup Automation](screenshots/phase-14-01-mysql-deploy-backup-cron-automation.png)
+![MySQL Backup Automation](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-14-01-mysql-deploy-backup-cron-automation.png)
 
-![S3 Backup Upload](screenshots/phase-14-02-s3-backup-upload.png)
+![S3 Backup Upload](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-14-02-s3-backup-upload.png)
 
 ---
 
-## Phase 15 – Production Operations
+## **Phase 15 – Production Operations**
 
 **Focus:** Troubleshooting, Scaling, Rollback
 
@@ -481,13 +450,13 @@ Implemented production operations and reliability practices:
 
 ### Implementation Evidence
 
-![Production Scaling and Health](screenshots/phase-15-01-hpa-scaling-final-production-health.png)
+![Production Scaling and Health](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-15-01-hpa-scaling-final-production-health.png)
 
-![Pod Self Healing and Rollback](screenshots/phase-15-02-pod-self-healing-deployment-rollback.png)
+![Pod Self Healing and Rollback](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-15-02-pod-self-healing-deployment-rollback.png)
 
 ---
 
-# ☁️ AWS Infrastructure
+# **☁️ AWS Infrastructure**
 
 AWS is used as the cloud platform for infrastructure provisioning, server hosting, container registry and backup storage.
 
@@ -502,7 +471,7 @@ Key AWS services used in this project:
 
 ---
 
-# 🔐 Security Practices
+# **🔐 Security Practices**
 
 Security practices implemented throughout the project:
 
@@ -518,7 +487,7 @@ Security practices implemented throughout the project:
 
 ---
 
-# 📊 Project Highlights
+# **📊 Project Highlights**
 
 | Area | Implementation |
 |---|---|
@@ -540,7 +509,7 @@ Security practices implemented throughout the project:
 
 ---
 
-# 🎓 Skills Demonstrated
+# **🎓 Skills Demonstrated**
 
 This project demonstrates practical experience in:
 
@@ -548,7 +517,7 @@ This project demonstrates practical experience in:
 - Git and GitHub
 - Docker and Docker Compose
 - Jenkins CI/CD
-- Maven and SonarQube
+- Python, pip, pytest and SonarQube
 - DevSecOps and Security Scanning
 - Terraform and AWS
 - Ansible Automation
@@ -562,7 +531,7 @@ This project demonstrates practical experience in:
 
 ---
 
-# 👨‍💻 Author
+# **👨‍💻 Author**
 
 **Rakesh Sharma**
 
