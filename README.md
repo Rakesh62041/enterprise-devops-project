@@ -33,7 +33,7 @@ The project is designed to demonstrate practical DevOps engineering skills throu
 
 # 🏗️ Architecture Diagram
 
-The following diagrams illustrate the overall project architecture and DevOps workflow.
+The following diagrams show the overall lab architecture. The implementation is built in phases; not every component is connected to one single automated deployment pipeline.
 
 ### Architecture Overview
 
@@ -161,7 +161,7 @@ Implemented source code management:
 
 ### Implementation Evidence
 
-Phase 2 screenshot evidence is not yet included in the screenshots directory.
+**Evidence gap:** A Phase 2 screenshot is not currently referenced here. Add a screenshot showing the Git repository, branch/remote configuration, or commit history when available.
 
 ---
 
@@ -196,7 +196,9 @@ Implemented Continuous Integration:
 - GitHub repository integration.
 - Automated application build.
 - Docker image build through Jenkins.
-- Application deployment through pipeline execution.
+- Jenkins pipeline deployment of the Dockerized application on the EC2 host (host port 5002).
+
+**Scope note:** The Jenkins job's Docker-host deployment and the later K3s deployment are separate implementation tracks. The README does not imply that this Jenkins job deploys the Kubernetes workload.
 
 ### Implementation Evidence
 
@@ -338,6 +340,8 @@ Implemented GitOps-based deployment management:
 - Self-healing configuration.
 - Application health and sync status verification.
 
+**Scope note:** Argo CD manages the `gitops-demo` namespace and its GitOps demo application. The `enterprise-app` workload in the `enterprise-devops` namespace is managed separately with Kubernetes manifests and `kubectl`; it is not claimed as an Argo CD-managed application.
+
 ### Implementation Evidence
 
 ![Argo CD Infrastructure](screenshots/phase-11-argocdscreenshots01-infrastructure-status.png%20-%20Copy.png)
@@ -373,12 +377,12 @@ Implemented infrastructure and application monitoring:
 
 ## Phase 13 – Centralized Logging
 
-**Tools:** Loki, Promtail / Alloy, Grafana
+**Tools:** Loki, Grafana Alloy, Grafana
 
 Implemented centralized logging:
 
 - Loki log aggregation.
-- Kubernetes log collection using Alloy.
+- Kubernetes log collection using Grafana Alloy (Promtail was not the collector used in this implementation).
 - Grafana Loki integration.
 - Centralized application log visualization.
 - Log querying and troubleshooting.
