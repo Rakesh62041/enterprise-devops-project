@@ -63,7 +63,7 @@ MySQL port 3306 is not publicly exposed.
 
 ### Screenshot 1: MySQL Deployment
 
-![MySQL Deployment and Backup Automation](./phase-14-01-mysql-deploy-backup-cron-automation.png.png)
+![MySQL Deployment and Backup Automation](../screenshots/phase-14-01-mysql-deploy-backup-cron-automation.png)
 
 **Explanation:**
 
@@ -94,7 +94,7 @@ The EC2 instance uploads backups directly to S3 using AWS CLI without storing AW
 
 ### Screenshot 2: AWS S3 Backup Upload
 
-![AWS S3 Backup Upload](./phase-14-02-s3-backup-upload.png.png)
+![AWS S3 Backup Upload](../screenshots/phase-14-02-s3-backup-upload.png)
 
 **Explanation:**
 

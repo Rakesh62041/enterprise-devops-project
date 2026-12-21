@@ -346,11 +346,11 @@ Implemented GitOps-based deployment management:
 
 ### Implementation Evidence
 
-![Argo CD Infrastructure](screenshots/phase-11-argocdscreenshots01-infrastructure-status.png)
+![Argo CD Infrastructure](screenshots/phase-11-01-argocd-infrastructure-status.png)
 
-![Argo CD Dashboard](screenshots/phase-11-argocdscreenshots02-argocd-dashboard.png)
+![Argo CD Dashboard](screenshots/phase-11-02-argocd-dashboard.png)
 
-![Argo CD Application](screenshots/phase-11-argocdscreenshots03.png)
+![Argo CD Application](screenshots/phase-11-03-argocd-gitops-deployment.png)
 
 ---
 
@@ -369,7 +369,7 @@ Implemented infrastructure and application monitoring:
 
 ### Implementation Evidence
 
-![Grafana Dashboard](screenshots/phase-12-01--grafana-dashboard.png)
+![Grafana Dashboard](screenshots/phase-12-01-grafana-dashboard.png)
 
 ![Grafana Alert Rules](screenshots/phase-12-02-grafana-alert-rules.png)
 
@@ -396,7 +396,7 @@ Implemented centralized logging:
 
 ![Loki Logs](screenshots/phase-13-01-grafana-loki-logs.png)
 
-![Loki and Alloy](screenshots/phase-13-02-loki-health-alloy-deployment-log-collection.png)
+![Loki and Alloy](screenshots/phase-13-02-loki-health-alloy-deployment.png)
 
 ---
 

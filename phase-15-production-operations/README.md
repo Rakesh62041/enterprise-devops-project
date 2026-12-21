@@ -58,7 +58,7 @@ This screenshot demonstrates Kubernetes Horizontal Pod Autoscaler (HPA) scaling 
 
 This screenshot demonstrates automatic Pod recreation after deletion and successful Kubernetes Deployment rollback.
 
-![Pod Self Healing and Deployment Rollback](./phase-15-02-pod-self-healing-deployment-rollback.png.png)
+![Pod Self Healing and Deployment Rollback](../screenshots/phase-15-02-pod-self-healing-deployment-rollback.png)
 
 ## 8. Evidence Files
 

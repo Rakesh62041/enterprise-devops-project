@@ -86,13 +86,13 @@ This verified Git-based deployment updates and rollback.
 ## Screenshots
 
 ### Infrastructure Status
-![Infrastructure Status](screenshots/01-infrastructure-status.png)
+![Infrastructure Status](../screenshots/phase-11-01-argocd-infrastructure-status.png)
 
 ### Argo CD Dashboard
-![Argo CD Dashboard](screenshots/02-argocd-dashboard.png)
+![Argo CD Dashboard](../screenshots/phase-11-02-argocd-dashboard.png)
 
 ### GitOps Deployment Validation
-![GitOps Deployment Validation](screenshots/03-gitops-deployment.png)
+![GitOps Deployment Validation](../screenshots/phase-11-03-argocd-gitops-deployment.png)
 
 ## Verification Commands
 

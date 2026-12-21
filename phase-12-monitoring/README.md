@@ -78,7 +78,7 @@ Prometheus, Grafana, Node Exporter and Kube State Metrics are deployed and opera
 
 ### Screenshot 1: Grafana Monitoring Dashboard
 
-![Grafana Monitoring Dashboard](screenshots/grafana-dashboard.png)
+![Grafana Monitoring Dashboard](../screenshots/phase-12-01-grafana-dashboard.png)
 
 **Explanation:**
 
@@ -94,7 +94,7 @@ This dashboard helps administrators identify resource bottlenecks and monitor in
 
 ### Screenshot 2: Grafana Alert Rules
 
-![Grafana Alert Rules](screenshots/grafana-alert-rules.png)
+![Grafana Alert Rules](../screenshots/phase-12-02-grafana-alert-rules.png)
 
 **Explanation:**
 
@@ -110,7 +110,7 @@ These alerts help administrators identify resource exhaustion before it affects 
 
 ### Screenshot 3: Prometheus Targets
 
-![Prometheus Targets](screenshots/prometheus-targets.png)
+![Prometheus Targets](../screenshots/phase-12-03-prometheus-query.png)
 
 **Explanation:**
 

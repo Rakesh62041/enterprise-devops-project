@@ -35,7 +35,7 @@ Grafana Explore (Visualization)
 
 ### Architecture Diagram
 
-![Centralized Logging Architecture](screenshots/03-logging-architecture.jpg)
+![Centralized Logging Architecture](../screenshots/phase-13-03-logging-architecture.jpg)
 
 ## Implementation Steps
 
@@ -94,7 +94,7 @@ kubectl logs -n logging daemonset/alloy --tail=30
 
 ### Deployment and Health Verification
 
-![Loki Health and Alloy Deployment](screenshots/02-loki-health-alloy-deployment.png)
+![Loki Health and Alloy Deployment](../screenshots/phase-13-02-loki-health-alloy-deployment.png)
 
 ## Grafana Log Visualization
 
@@ -122,7 +122,7 @@ Filter logs for a specific application:
 
 ### Grafana Explore - Loki Logs
 
-![Grafana Loki Logs](screenshots/01-grafana-loki-logs.png)
+![Grafana Loki Logs](../screenshots/phase-13-01-grafana-loki-logs.png)
 
 ## Benefits
 

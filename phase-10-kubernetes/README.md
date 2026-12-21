@@ -121,10 +121,10 @@ Application health endpoint returned HTTP 200.
 ### 1. Kubernetes Application Deployment
 Running application pods, deployment replicas, NodePort service and health check.
 
-![Kubernetes Deployment](screenshots/02-kubernetes-deployment.png)
+![Kubernetes Deployment](../screenshots/phase-10-02-kubernetes-deployment.png)
 
 ### 2. HPA and Persistent Storage
 CPU utilization, pod resource metrics and Persistent Volume Claim status.
 
-![HPA and Persistent Storage](screenshots/03-hpa-persistent-storage.png)
+![HPA and Persistent Storage](../screenshots/phase-10-01-hpa-persistent-storage.png)
 
