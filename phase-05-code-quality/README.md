@@ -16,5 +16,5 @@
 
 **Build clarification:** Maven is not used to build or package this Python/Flask app. Docker packages the application after Python dependency and test validation.
 
-Project key: enterprise-devops-app
+Project key: enterprise-devops-app  
 Recorded Quality Gate: Passed.

@@ -1,34 +1,13 @@
-# Phase 2 - Docker & Containerization
+# Phase 03 — Application Containerization
 
-## Application
-Flask application served using Gunicorn.
+Python Flask application served by Gunicorn.
 
-## Implementation
-- Docker image build and container deployment
-- Docker networking and container communication
-- Persistent named volumes
-- Docker Compose
-- Multi-stage Docker builds
-- Docker Hub image publishing
-- Container logs and resource monitoring
-
-## Endpoints
-- / : Application information
-- /health : Health check
-
-## Ports
-- Host: 5001
-- Container: 5000
-
-## Image Optimization
-- Single-stage: 134 MB
-- Multi-stage: 126 MB
-
-## Docker Hub
-rakeshsharma620/enterprise-devops-app:v1
-
-## Commands
-docker compose up -d --build
-docker compose ps
-docker compose logs
-docker compose down
+- Standard and multi-stage Docker builds.
+- Docker networking and Docker Compose.
+- Health check endpoint: /health.
+- Compose host port: 5001.
+- Jenkins EC2 Docker-host deployment: 5002.
+- Runtime dependencies: app/requirements.txt.
+- Test dependencies: requirements-dev.txt.
+- Unit tests: tests/test_app.py, executed with pytest in Jenkins.
+- Recorded image sizes: single-stage approximately 134 MB; multi-stage approximately 126 MB.

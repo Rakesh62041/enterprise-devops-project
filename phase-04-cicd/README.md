@@ -1,40 +1,7 @@
-# Phase 3 – CI/CD Automation with Jenkins
+# Phase 04 — CI Pipeline with Jenkins
 
-## Objective
-Implemented an automated CI/CD pipeline using Jenkins,
-GitHub, Docker and Docker Hub.
+The Jenkins pipeline checks out the repository, runs Python unit tests with pip/pytest, scans the filesystem and image with Trivy, checks Dockerfiles with Checkov, runs SonarQube analysis and Quality Gate, builds a Docker image, pushes it to Docker Hub and AWS ECR, and deploys it to the EC2 Docker host on port 5002.
 
-## Architecture
-Developer → GitHub → Jenkins → Docker Build → Docker Hub
-→ EC2 Deployment → Health Check
+**Scope:** This Jenkins deployment is separate from the Phase 10 K3s workload. It does not apply Kubernetes manifests or deploy enterprise-app to K3s.
 
-## Tools
-- Jenkins LTS
-- Java 21
-- Git and GitHub
-- Docker
-- Docker Hub
-- Amazon Linux 2023
-- Bash
-
-## Pipeline Stages
-1. Checkout source code from GitHub.
-2. Build Docker image.
-3. Push versioned image to Docker Hub.
-4. Deploy application on EC2.
-5. Verify application health using curl.
-
-## Deployment
-Container: enterprise-cicd-app
-Image: rakeshsharma620/enterprise-devops-app
-Port: 5002:5000
-
-## Health Check
-curl http://localhost:5002/health
-
-Expected response:
-{"status":"healthy"}
-
-## Security
-Docker Hub credentials are stored in Jenkins Credentials.
-Secrets are not hardcoded in the Jenkinsfile.
+Health check: curl -f http://localhost:5002/health
