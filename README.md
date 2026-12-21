@@ -37,11 +37,11 @@ The following diagrams show the overall lab architecture. The implementation is 
 
 ### Architecture Overview
 
-<p align="center"><img src="https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/enterprise_devops_architecture.png" alt="Enterprise DevOps Architecture" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/enterprise_devops_architecture.png" alt="Enterprise DevOps Architecture" width="100%"></p>
 
 ### Project Architecture
 
-<p align="center"><img src="https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/Project-architecture.png" alt="Project Architecture" width="100%"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/Project-architecture.png" alt="Project Architecture" width="100%"></p>
 
 ---
 
