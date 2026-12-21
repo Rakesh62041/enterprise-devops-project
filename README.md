@@ -143,7 +143,7 @@ Implemented Linux server administration tasks:
 
 ### Implementation Evidence
 
-![Linux Administration](screenshots/phase-01-cron-monitoring-permissions-acl.png%20-%20Copy.png)
+![Linux Administration](screenshots/phase-01-cron-monitoring-permissions-acl.png)
 
 ---
 
@@ -180,7 +180,7 @@ Implemented application containerization:
 
 ### Implementation Evidence
 
-![Docker Implementation](screenshots/phase-03-docker-images-running-containers-health.png%20-%20Copy.png)
+![Docker Implementation](screenshots/phase-03-docker-images-running-containers-health.png)
 
 ---
 
@@ -323,7 +323,7 @@ Implemented Kubernetes application deployment:
 
 ![Kubernetes HPA and Storage](screenshots/phase-10-01-hpa-persistent-storage.png)
 
-![Kubernetes Deployment](screenshots/phase-10-02-kubernetes-deployment.png%20-%20Copy.png)
+![Kubernetes Deployment](screenshots/phase-10-02-kubernetes-deployment.png)
 
 ---
 
@@ -344,9 +344,9 @@ Implemented GitOps-based deployment management:
 
 ### Implementation Evidence
 
-![Argo CD Infrastructure](screenshots/phase-11-argocdscreenshots01-infrastructure-status.png%20-%20Copy.png)
+![Argo CD Infrastructure](screenshots/phase-11-argocdscreenshots01-infrastructure-status.png)
 
-![Argo CD Dashboard](screenshots/phase-11-argocdscreenshots02-argocd-dashboard.png%20-%20Copy.png)
+![Argo CD Dashboard](screenshots/phase-11-argocdscreenshots02-argocd-dashboard.png)
 
 ![Argo CD Application](screenshots/phase-11-argocdscreenshots03.png)
 
@@ -435,9 +435,9 @@ Implemented production operations and reliability practices:
 
 ### Implementation Evidence
 
-![Production Scaling and Health](screenshots/phase-15-01-hpa-scaling-final-production-health.png%20-%20Copy.png)
+![Production Scaling and Health](screenshots/phase-15-01-hpa-scaling-final-production-health.png)
 
-![Pod Self Healing and Rollback](screenshots/phase-15-02-pod-self-healing-deployment-rollback.png%20-%20Copy.png)
+![Pod Self Healing and Rollback](screenshots/phase-15-02-pod-self-healing-deployment-rollback.png)
 
 ---
 
