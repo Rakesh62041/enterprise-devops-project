@@ -10,9 +10,9 @@
 
 ## 📌 Project Overview
 
-This repository demonstrates an end-to-end Enterprise DevOps implementation covering the application delivery lifecycle — from Linux server administration and source code management to CI/CD automation, infrastructure provisioning, Kubernetes deployment, GitOps, monitoring, centralized logging, backup, disaster recovery, and production operations.
+This repository demonstrates an end-to-end enterprise-style DevOps learning implementation covering the application delivery lifecycle — from Linux server administration and source code management to CI/CD automation, infrastructure provisioning, Kubernetes deployment, GitOps, monitoring, centralized logging, backup, disaster recovery, and production operations.
 
-The project is designed to demonstrate practical DevOps engineering skills through 15 implementation phases using industry-standard tools and technologies.
+The project demonstrates practical DevOps engineering skills through 15 implementation phases using industry-standard tools and technologies. It is a hands-on portfolio lab, not a claim of a production-certified platform.
 
 ### 🎯 Project Objectives
 
@@ -45,18 +45,60 @@ The following diagrams show the overall lab architecture. The implementation is 
 
 ---
 
-# 🔄 End-to-End DevOps Workflow
+# 🔄 Actual Implementation Workflow
 
-```text
-                 DEVELOPER
-                     |
-                     v
-              GITHUB REPOSITORY
-                     |
-                     v
-              JENKINS CI PIPELINE
-                     |
-          +----------+-----------+
+The implementation has separate delivery tracks. Jenkins deploys to the EC2 Docker host; Kubernetes manifests are managed separately, and Argo CD manages a dedicated GitOps demo application.
+
+```mermaid
+flowchart TB
+  GH["GitHub repository"]
+  subgraph CI["Jenkins to Docker host"]
+    J["Jenkins CI pipeline"]
+    PY["Python tests: pip + pytest"]
+    SQ["SonarQube analysis and Quality Gate"]
+    SEC["Trivy and Checkov scans"]
+    IMG["Docker image build"]
+    REG["Docker Hub and AWS ECR"]
+    HOST["EC2 Docker host: port 5002"]
+    J --> PY
+    J --> SQ
+    J --> SEC
+    PY --> IMG
+    SQ --> IMG
+    SEC --> IMG
+    IMG --> REG --> HOST
+  end
+  subgraph K3S["K3s manifests — separate track"]
+    KM["Kubernetes manifests + kubectl"]
+    APP["enterprise-devops namespace: enterprise-app"]
+    KM --> APP
+  end
+  subgraph GITOPS["Argo CD — separate demo track"]
+    ARGO["Argo CD watches phase-11-argocd/manifests"]
+    DEMO["gitops-demo namespace"]
+    ARGO --> DEMO
+  end
+  GH --> J
+  GH --> KM
+  GH --> ARGO
+  subgraph OBS["Observability"]
+    PROM["Prometheus"] --> GRAF["Grafana"]
+    ALLOY["Grafana Alloy"] --> LOKI["Loki"] --> GRAF
+  end
+  APP --> PROM
+  APP --> ALLOY
+  DEMO --> PROM
+  DEMO --> ALLOY
+  DB["MySQL backup"] --> S3["AWS S3"]
+```
+
+**Scope clarification**
+- Jenkins deploys the Flask container to the EC2 Docker host (port 5002), not to the Phase 10 K3s Deployment.
+- The enterprise-app workload in namespace enterprise-devops is applied and managed separately using Kubernetes manifests and kubectl.
+- Argo CD manages the gitops-demo namespace only; it does not manage enterprise-app.
+- MySQL-to-S3 backup is a separate disaster-recovery workflow.
+
+----------+-----------+
           |          |           |
           v          v           v
         PYTHON    SONARQUBE     SECURITY
