@@ -17,6 +17,18 @@ pipeline {
             }
         }
 
+        stage('Python Unit Tests') {
+            steps {
+                sh '''
+                    docker run --rm \
+                      -v "$WORKSPACE/phase-03-containerization:/workspace" \
+                      -w /workspace \
+                      python:3.12-slim \
+                      sh -c "python -m pip install --no-cache-dir -r requirements-dev.txt && python -m pytest -q"
+                '''
+            }
+        }
+
         stage('Filesystem Security Scan') {
             steps {
                 sh '''
