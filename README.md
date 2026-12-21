@@ -172,7 +172,7 @@ Implemented source code management:
 
 **Git history evidence:** The uploaded terminal screenshot shows the repository commit graph. It can be reproduced with `git log --oneline --graph --decorate -15`. The full commit history is available in the [GitHub commit history](https://github.com/Rakesh62041/enterprise-devops-project/commits/main/).
 
-![Git commit history](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-02-git-history.png.png)
+![Git commit history](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-02-git-history.png)
 
 ---
 
