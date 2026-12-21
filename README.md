@@ -411,6 +411,10 @@ Implemented centralized logging:
 
 ---
 
+### Logging Architecture
+
+![Logging Architecture](screenshots/phase-13-03-logging-architecture.jpg)
+
 ## **Phase 14 – Backup & Disaster Recovery**
 
 **Tools:** MySQL, AWS S3
