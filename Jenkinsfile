@@ -33,12 +33,12 @@ pipeline {
                 sh '''
                     echo "Scanning standard Dockerfile..."
                     /opt/checkov-venv/bin/checkov \
-                      -f phase-02-docker/Dockerfile \
+                      -f phase-03-containerization/Dockerfile \
                       --framework dockerfile
 
                     echo "Scanning multistage Dockerfile..."
                     /opt/checkov-venv/bin/checkov \
-                      -f phase-02-docker/Dockerfile.multistage \
+                      -f phase-03-containerization/Dockerfile.multistage \
                       --framework dockerfile
                 '''
             }
@@ -69,8 +69,8 @@ pipeline {
                     docker build \
                       -t $IMAGE_NAME:$BUILD_NUMBER \
                       -t $IMAGE_NAME:latest \
-                      -f phase-02-docker/Dockerfile.multistage \
-                      phase-02-docker
+                      -f phase-03-containerization/Dockerfile.multistage \
+                      phase-03-containerization
                 '''
             }
         }
