@@ -1,22 +1,20 @@
-# Phase 5 - Code Quality
+# Phase 05 — Code Quality
 
 ## Tools
 - SonarQube Community Edition
 - SonarScanner CLI
-- Maven
-- Java 21
+- Python 3.12, pip and pytest
+- Maven (installed on EC2, not used to build this Flask application)
 
 ## Implementation
-- Deployed SonarQube using Docker.
-- Configured persistent volumes.
-- Installed SonarScanner CLI.
-- Analyzed Python Flask application.
-- Configured SonarQube Quality Gate.
-- Integrated SonarQube with Jenkins.
-- Automated code analysis in CI/CD pipeline.
+- SonarQube deployed using Docker with persistent volumes.
+- SonarScanner CLI configured.
+- Python Flask source analyzed by SonarQube.
+- Quality Gate configured and verified.
+- SonarQube analysis integrated with Jenkins.
+- Python dependencies use pip; unit tests use pytest.
 
-## Project Key
-enterprise-devops-app
+**Build clarification:** Maven is not used to build or package this Python/Flask app. Docker packages the application after Python dependency and test validation.
 
-## Quality Gate
-Passed
+Project key: enterprise-devops-app
+Recorded Quality Gate: Passed.

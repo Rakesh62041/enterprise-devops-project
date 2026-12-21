@@ -10,7 +10,7 @@
 
 ## 📌 Project Overview
 
-This repository demonstrates an end-to-end Enterprise DevOps implementation covering the complete application delivery lifecycle — from Linux server administration and source code management to CI/CD automation, infrastructure provisioning, Kubernetes deployment, GitOps, monitoring, centralized logging, backup, disaster recovery, and production operations.
+This repository demonstrates an end-to-end Enterprise DevOps implementation covering the application delivery lifecycle — from Linux server administration and source code management to CI/CD automation, infrastructure provisioning, Kubernetes deployment, GitOps, monitoring, centralized logging, backup, disaster recovery, and production operations.
 
 The project is designed to demonstrate practical DevOps engineering skills through 15 implementation phases using industry-standard tools and technologies.
 
@@ -59,10 +59,10 @@ The following diagrams show the overall lab architecture. The implementation is 
           +----------+-----------+
           |          |           |
           v          v           v
-        MAVEN     SONARQUBE     SECURITY
-        BUILD     ANALYSIS      SCANNING
-                               Trivy
-                               Checkov
+        PYTHON    SONARQUBE     SECURITY
+        TESTS       ANALYSIS      SCANNING
+      pip/pytest                  Trivy
+                                  Checkov
           |          |           |
           +----------+-----------+
                      |
@@ -108,7 +108,7 @@ The following diagrams show the overall lab architecture. The implementation is 
 | Version Control | Git, GitHub |
 | Containerization | Docker, Docker Compose |
 | CI/CD | Jenkins |
-| Build Automation | Maven |
+| Python build and tests | pip, pytest |
 | Code Quality | SonarQube |
 | Security Scanning | Trivy, Checkov |
 | Infrastructure as Code | Terraform |
@@ -119,7 +119,7 @@ The following diagrams show the overall lab architecture. The implementation is 
 | GitOps | Argo CD |
 | Monitoring | Prometheus |
 | Visualization | Grafana |
-| Centralized Logging | Loki, Promtail / Alloy |
+| Centralized Logging | Loki, Grafana Alloy |
 | Database | MySQL |
 | Backup Storage | AWS S3 |
 | Production Operations | Kubernetes troubleshooting, HPA, rollout and rollback |
@@ -161,7 +161,7 @@ Implemented source code management:
 
 ### Implementation Evidence
 
-**Evidence gap:** A Phase 2 screenshot is not currently referenced here. Add a screenshot showing the Git repository, branch/remote configuration, or commit history when available.
+Git history can be reviewed with git log --oneline --graph --decorate -15. GitHub commit history: https://github.com/Rakesh62041/enterprise-devops-project/commits/main/. A terminal screenshot is still to be captured; no synthetic screenshot is claimed.
 
 ---
 
@@ -210,12 +210,12 @@ Implemented Continuous Integration:
 
 ## Phase 05 – Code Quality
 
-**Tools:** SonarQube, Maven
+**Tools:** SonarQube, SonarScanner, Python, pip, pytest
 
 Implemented code quality analysis:
 
-- Maven installation and configuration.
-- Application build using Maven.
+- Maven was installed on the EC2 host but is not used to build this Flask/Python application.
+- Python dependencies use pip and tests use pytest.
 - SonarQube integration.
 - Static code analysis.
 - Code quality dashboard.
@@ -249,6 +249,8 @@ Implemented security scanning:
 
 ## Phase 07 – Infrastructure Provisioning
 
+**State note:** Phase 07 currently uses local Terraform state. No S3 backend or use_lockfile = true configuration is present.
+
 **Tools:** Terraform, AWS
 
 Implemented Infrastructure as Code:
@@ -256,7 +258,7 @@ Implemented Infrastructure as Code:
 - AWS infrastructure provisioning using Terraform.
 - VPC and networking configuration.
 - Infrastructure resource management.
-- Terraform state management.
+- Local Terraform state (no S3 remote backend configured).
 - Terraform plan and validation.
 - AWS resource verification.
 
@@ -376,6 +378,8 @@ Implemented infrastructure and application monitoring:
 ---
 
 ## Phase 13 – Centralized Logging
+
+**Collector note:** Grafana Alloy is used; Promtail is not part of this implementation.
 
 **Tools:** Loki, Grafana Alloy, Grafana
 
