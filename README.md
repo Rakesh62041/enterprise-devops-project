@@ -202,9 +202,9 @@ Implemented Continuous Integration:
 
 ### Implementation Evidence
 
-![Jenkins Service](screenshots/phase-04-01-jenkins-service-status.png.png)
+![Jenkins Service](screenshots/phase-04-01-jenkins-service-status.png)
 
-![Jenkins Pipeline](screenshots/phase-04-02-jenkins-build-pipeline.png.png)
+![Jenkins Pipeline](screenshots/phase-04-02-jenkins-build-pipeline.png)
 
 ---
 
@@ -223,9 +223,9 @@ Implemented code quality analysis:
 
 ### Implementation Evidence
 
-![Maven and SonarQube](screenshots/phase-05-01-maven-version-sonarqube-status.png.png)
+![Maven and SonarQube](screenshots/phase-05-01-maven-version-sonarqube-status.png)
 
-![SonarQube Quality](screenshots/phase-05-02-sonarqube-quality.png.png)
+![SonarQube Quality](screenshots/phase-05-02-sonarqube-quality.png)
 
 ---
 
@@ -243,7 +243,7 @@ Implemented security scanning:
 
 ### Implementation Evidence
 
-![DevSecOps Security Scanning](screenshots/phase-06-trivy-image-checkov-scan.png.png)
+![DevSecOps Security Scanning](screenshots/phase-06-trivy-image-checkov-scan.png)
 
 ---
 
@@ -262,7 +262,7 @@ Implemented Infrastructure as Code:
 
 ### Implementation Evidence
 
-![Terraform Infrastructure](screenshots/phase-07-terraform-version-plan-state.png.png)
+![Terraform Infrastructure](screenshots/phase-07-terraform-version-plan-state.png)
 
 ---
 
@@ -281,7 +281,7 @@ Implemented configuration management automation:
 
 ### Implementation Evidence
 
-![Ansible Configuration Management](screenshots/phase-08-ansible-version-playbook-execution-inventory.png.png)
+![Ansible Configuration Management](screenshots/phase-08-ansible-version-playbook-execution-inventory.png)
 
 ---
 
@@ -299,9 +299,9 @@ Implemented container image registry management:
 
 ### Implementation Evidence
 
-![AWS ECR](screenshots/phase-09-01-aws-ecr-image-repository.png.png)
+![AWS ECR](screenshots/phase-09-01-aws-ecr-image-repository.png)
 
-![Docker Hub](screenshots/phase-09-02-dockerhub-image-repo-tags.png.png)
+![Docker Hub](screenshots/phase-09-02-dockerhub-image-repo-tags.png)
 
 ---
 
@@ -321,7 +321,7 @@ Implemented Kubernetes application deployment:
 
 ### Implementation Evidence
 
-![Kubernetes HPA and Storage](screenshots/phase-10-01-hpa-persistent-storage.png.png)
+![Kubernetes HPA and Storage](screenshots/phase-10-01-hpa-persistent-storage.png)
 
 ![Kubernetes Deployment](screenshots/phase-10-02-kubernetes-deployment.png%20-%20Copy.png)
 
@@ -367,11 +367,11 @@ Implemented infrastructure and application monitoring:
 
 ### Implementation Evidence
 
-![Grafana Dashboard](screenshots/phase-12-01--grafana-dashboard.png.png)
+![Grafana Dashboard](screenshots/phase-12-01--grafana-dashboard.png)
 
-![Grafana Alert Rules](screenshots/phase-12-02-grafana-alert-rules.png.png)
+![Grafana Alert Rules](screenshots/phase-12-02-grafana-alert-rules.png)
 
-![Prometheus Query](screenshots/phase-12-03-prometheus-query.png.png)
+![Prometheus Query](screenshots/phase-12-03-prometheus-query.png)
 
 ---
 
@@ -390,9 +390,9 @@ Implemented centralized logging:
 
 ### Implementation Evidence
 
-![Loki Logs](screenshots/phase-13-01-grafana-loki-logs.png.png)
+![Loki Logs](screenshots/phase-13-01-grafana-loki-logs.png)
 
-![Loki and Alloy](screenshots/phase-13-02-loki-health-alloy-deployment-log-collection.png.png)
+![Loki and Alloy](screenshots/phase-13-02-loki-health-alloy-deployment-log-collection.png)
 
 ---
 
@@ -413,9 +413,9 @@ Implemented database backup and recovery:
 
 ### Implementation Evidence
 
-![MySQL Backup Automation](screenshots/phase-14-01-mysql-deploy-backup-cron-automation.png.png)
+![MySQL Backup Automation](screenshots/phase-14-01-mysql-deploy-backup-cron-automation.png)
 
-![S3 Backup Upload](screenshots/phase-14-02-s3-backup-upload.png.png)
+![S3 Backup Upload](screenshots/phase-14-02-s3-backup-upload.png)
 
 ---
 
