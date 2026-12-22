@@ -152,7 +152,7 @@ Implemented Linux server administration tasks:
 
 ### Implementation Evidence
 
-![Linux Administration](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-01-cron-monitoring-permissions-acl.png)
+![Linux Administration](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-01-cron-monitoring-permissions-acl.png.png)
 
 ---
 
@@ -172,7 +172,7 @@ Implemented source code management:
 
 **Git history evidence:** The uploaded terminal screenshot shows the repository commit graph. It can be reproduced with `git log --oneline --graph --decorate -15`. The full commit history is available in the [GitHub commit history](https://github.com/Rakesh62041/enterprise-devops-project/commits/main/).
 
-![Git commit history](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-02-git-history.png)
+![Git commit history](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-02-git-history.png.png)
 
 ---
 
@@ -191,7 +191,7 @@ Implemented application containerization:
 
 ### Implementation Evidence
 
-![Docker Implementation](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-03-docker-images-running-containers-health.png)
+![Docker Implementation](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-03-docker-images-running-containers-health.png%20.png)
 
 ---
 
@@ -213,9 +213,9 @@ Implemented Continuous Integration:
 
 ### Implementation Evidence
 
-![Jenkins Service](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-04-01-jenkins-service-status.png)
+![Jenkins Service](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-04-01-jenkins-service-status.png.png)
 
-![Jenkins Pipeline](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-04-02-jenkins-build-pipeline.png)
+![Jenkins Pipeline](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-04-02-jenkins-build-pipeline.png.png)
 
 ---
 
@@ -234,9 +234,9 @@ Implemented code quality analysis:
 
 ### Implementation Evidence
 
-![Maven and SonarQube](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-05-01-maven-version-sonarqube-status.png)
+![Maven and SonarQube](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-05-01-maven-version-sonarqube-status.png.png)
 
-![SonarQube Quality](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-05-02-sonarqube-quality.png)
+![SonarQube Quality](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-05-02-sonarqube-quality.png.png)
 
 ---
 
@@ -254,7 +254,7 @@ Implemented security scanning:
 
 ### Implementation Evidence
 
-![DevSecOps Security Scanning](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-06-trivy-image-checkov-scan.png)
+![DevSecOps Security Scanning](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-06-trivy-image-checkov-scan.png.png)
 
 ---
 
@@ -275,7 +275,7 @@ Implemented Infrastructure as Code:
 
 ### Implementation Evidence
 
-![Terraform Infrastructure](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-07-terraform-version-plan-state.png)
+![Terraform Infrastructure](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-07-terraform-version-plan-state.png.png)
 
 ---
 
@@ -294,7 +294,7 @@ Implemented configuration management automation:
 
 ### Implementation Evidence
 
-![Ansible Configuration Management](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-08-ansible-version-playbook-execution-inventory.png)
+![Ansible Configuration Management](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-08-ansible-version-playbook-execution-inventory.png.png)
 
 ---
 
@@ -312,9 +312,9 @@ Implemented container image registry management:
 
 ### Implementation Evidence
 
-![AWS ECR](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-09-01-aws-ecr-image-repository.png)
+![AWS ECR](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-09-01-aws-ecr-image-repository.png.png)
 
-![Docker Hub](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-09-02-dockerhub-image-repo-tags.png)
+![Docker Hub](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-09-02-dockerhub-image-repo-tags.png.png)
 
 ---
 
@@ -334,9 +334,9 @@ Implemented Kubernetes application deployment:
 
 ### Implementation Evidence
 
-![Kubernetes HPA and Storage](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-10-01-hpa-persistent-storage.png)
+![Kubernetes HPA and Storage](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-10-01-hpa-persistent-storage.png.png)
 
-![Kubernetes Deployment](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-10-02-kubernetes-deployment.png)
+![Kubernetes Deployment](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-10-02-kubernetes-deployment.png.png)
 
 ---
 
@@ -357,11 +357,11 @@ Implemented GitOps-based deployment management:
 
 ### Implementation Evidence
 
-![Argo CD Infrastructure](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-11-01-argocd-infrastructure-status.png)
+![Argo CD Infrastructure](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-11-01-argocd-infrastructure-status.png.png)
 
-![Argo CD Dashboard](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-11-02-argocd-dashboard.png)
+![Argo CD Dashboard](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-11-02-argocd-dashboard.png.png)
 
-![Argo CD Application](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-11-03-argocd-gitops-deployment.png)
+![Argo CD Application](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-11-03-argocd-gitops-deployment.png.png)
 
 ---
 
@@ -380,11 +380,11 @@ Implemented infrastructure and application monitoring:
 
 ### Implementation Evidence
 
-![Grafana Dashboard](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-12-01-grafana-dashboard.png)
+![Grafana Dashboard](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-12-01--grafana-dashboard.png.png)
 
-![Grafana Alert Rules](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-12-02-grafana-alert-rules.png)
+![Grafana Alert Rules](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-12-02-grafana-alert-rules.png.png)
 
-![Prometheus Query](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-12-03-prometheus-query.png)
+![Prometheus Query](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-12-03-prometheus-query.png.png)
 
 ---
 
@@ -405,15 +405,15 @@ Implemented centralized logging:
 
 ### Implementation Evidence
 
-![Loki Logs](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-13-01-grafana-loki-logs.png)
+![Loki Logs](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-13-01-grafana-loki-logs.png.png)
 
-![Loki and Alloy](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-13-02-loki-health-alloy-deployment.png)
+![Loki and Alloy](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-13-02-loki-health-alloy-deployment-log-collection.png.png)
 
 ---
 
 ### Logging Architecture
 
-![Logging Architecture](screenshots/phase-13-03-logging-architecture.jpg)
+![Logging Architecture](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-13-03-logging-architecture.jpg)
 
 ## **Phase 14 – Backup & Disaster Recovery**
 
@@ -432,9 +432,9 @@ Implemented database backup and recovery:
 
 ### Implementation Evidence
 
-![MySQL Backup Automation](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-14-01-mysql-deploy-backup-cron-automation.png)
+![MySQL Backup Automation](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-14-01-mysql-deploy-backup-cron-automation.png.png)
 
-![S3 Backup Upload](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-14-02-s3-backup-upload.png)
+![S3 Backup Upload](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-14-02-s3-backup-upload.png(1).png)
 
 ---
 
@@ -454,9 +454,9 @@ Implemented production operations and reliability practices:
 
 ### Implementation Evidence
 
-![Production Scaling and Health](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-15-01-hpa-scaling-final-production-health.png)
+![Production Scaling and Health](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-15-01-hpa-scaling-final-production-health.png%20-%20Copy.png)
 
-![Pod Self Healing and Rollback](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-15-02-pod-self-healing-deployment-rollback.png)
+![Pod Self Healing and Rollback](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-15-02-pod-self-healing-deployment-rollback.png%20.png)
 
 ---
 
