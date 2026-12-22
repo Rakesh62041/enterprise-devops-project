@@ -434,7 +434,7 @@ Implemented database backup and recovery:
 
 ![MySQL Backup Automation](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-14-01-mysql-deploy-backup-cron-automation.png.png)
 
-![S3 Backup Upload](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-14-02-s3-backup-upload.png(1).png)
+![S3 Backup Upload](https://raw.githubusercontent.com/Rakesh62041/enterprise-devops-project/main/screenshots/phase-14-02-s3-backup-upload.png%281%29.png)
 
 ---
 
